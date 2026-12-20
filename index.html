@@ -336,7 +336,7 @@ let S={pt:[],card:'',mode:'card',tab:'home',club:'talgar',booked:{},frozen:0,raf
  cal:Object.fromEntries(Object.entries(seedCal).map(([d,g])=>[ym+'-'+d,g])),
  meals:{b:[[0,165],[1,200]],l:[[2,200],[3,150],[4,150]],s:[[23,150]],d:[]}};
 try{const o=JSON.parse(localStorage.getItem('avg-demo')||'{}');delete o.kcal;Object.assign(S,o)}catch(e){}
-if(!/^\d{6,20}$/.test(S.card||''))S.card='012345678905';
+if(!/^\d{6,20}$/.test(S.card||''))S.card='025122039515';
 const save=()=>{try{localStorage.setItem('avg-demo',JSON.stringify(S))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
