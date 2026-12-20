@@ -30,9 +30,39 @@ a{color:inherit;text-decoration:none}
 .stack{display:flex;flex-direction:column;gap:14px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#splash{position:fixed;inset:0;z-index:999;background:#0D0D0F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden;cursor:pointer}
+#splash .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(254,247,81,.16),rgba(254,247,81,0) 62%);animation:sg 2.4s ease-out both}
+#splash .mk{position:relative;width:132px;height:132px}
+#splash .mk svg{width:100%;height:100%;overflow:visible}
+#splash .disc{transform-origin:50px 50px;animation:sdisc .55s cubic-bezier(.2,.9,.3,1.25) both}
+#splash .ring{fill:none;stroke:#FEF751;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:316;stroke-dashoffset:316;transform:rotate(-90deg);transform-origin:50px 50px;animation:sring 1s .25s cubic-bezier(.6,0,.2,1) forwards}
+#splash .a{animation:sa .5s .45s cubic-bezier(.2,.8,.2,1) both}
+#splash .bar{animation:sbar .45s cubic-bezier(.2,.9,.25,1) both}
+#splash .b1{animation-delay:.7s}#splash .b2{animation-delay:.8s}#splash .b3{animation-delay:.9s}
+#splash .wm{display:flex;gap:2px;font:700 22px/1 Unbounded,Inter,sans-serif;letter-spacing:.32em;color:#F5F5F2;margin-left:.32em}
+#splash .wm span{display:inline-block;animation:sl .5s cubic-bezier(.2,.8,.2,1) both}
+#splash .tg{font:500 13px/1 Inter,sans-serif;color:#8A8A90;letter-spacing:.18em;text-transform:uppercase;animation:sf .6s 1.55s both}
+#splash .ld{width:120px;height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+#splash .ld i{display:block;height:100%;width:100%;background:#FEF751;transform-origin:left;animation:sload 1.9s .2s cubic-bezier(.5,0,.2,1) both}
+#splash.out{animation:sout .55s cubic-bezier(.7,0,.3,1) forwards}
+#splash.out .mk,#splash.out .wm,#splash.out .tg,#splash.out .ld{animation:sup .45s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes sg{0%{opacity:0;transform:scale(.4)}60%{opacity:1}100%{opacity:.7;transform:scale(1)}}
+@keyframes sdisc{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes sring{to{stroke-dashoffset:0}}
+@keyframes sa{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes sbar{0%{opacity:0;transform:translateX(-46px) skewX(-20deg)}70%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes sl{0%{opacity:0;transform:translateY(16px);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes sf{from{opacity:0}to{opacity:1}}
+@keyframes sload{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sup{to{opacity:0;transform:translateY(-24px)}}
+@keyframes sout{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
+@media (prefers-reduced-motion:reduce){#splash *,#splash{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="glow"></div><div class="mk"><svg viewBox="0 0 100 100"><g class="disc"><circle cx="50" cy="50" r="50" fill="#151C24"/></g><circle class="ring" cx="50" cy="50" r="50"/><path class="a" fill="#FFFFFF" d="M36.44 37.56 L55.31 37.56 L44.34 62.44 L35.02 62.44 Q33.84 62.44 33.14 61.62 L28.30 56.19 L36.32 56.19 L41.63 43.81 L38.68 43.81 L22.64 62.44 L11.91 62.44 L31.60 39.92 C32.90 38.38 34.08 37.56 36.44 37.56 Z"/><path class="bar b1" fill="#FEF751" d="M59.67 37.56 L88.09 37.56 C88.09 40.95 84.50 43.69 80.07 43.69 L56.96 43.69 Z"/><path class="bar b2" fill="#FEF751" d="M55.54 46.99 L82.55 46.99 C82.55 50.38 79.01 53.12 74.65 53.12 L52.83 53.12 Z"/><path class="bar b3" fill="#FEF751" d="M51.30 56.31 L77.12 56.31 C77.12 59.70 73.59 62.44 69.22 62.44 L48.58 62.44 Z"/></svg></div><div class="wm"><span style="animation-delay:1.000s">A</span><span style="animation-delay:1.045s">V</span><span style="animation-delay:1.090s">A</span><span style="animation-delay:1.135s">N</span><span style="animation-delay:1.180s">T</span><span style="animation-delay:1.225s">G</span><span style="animation-delay:1.270s">A</span><span style="animation-delay:1.315s">R</span><span style="animation-delay:1.360s">D</span><span style="animation-delay:1.405s">E</span></div><div class="tg">Создай себя сам</div><div class="ld"><i></i></div></div>
+<script>(function(){var sp=document.getElementById('splash'),done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},600)}var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(end,rm?300:2300);sp.addEventListener('click',end)})()</script>
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;letter-spacing:2px}
