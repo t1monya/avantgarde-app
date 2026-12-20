@@ -351,7 +351,7 @@ for(const b of document.querySelectorAll('nav button'))b.dataset.go===nav?b.setA
 if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);window.scrollTo(0,0)}
 
 const CB={'0':'101010011','1':'101011001','2':'101001011','3':'110010101','4':'101101001','5':'110101001','6':'100101011','7':'100101101','8':'100110101','9':'110100101','-':'101001101','$':'101100101',':':'1101011011','/':'1101101011','.':'1101101101','+':'1011011011','A':'1011001001','B':'1001001011','C':'1010010011','D':'1010011001'};
-function barcode(code){const m=code.split('').map(c=>CB[c]).join('0'),q=20;let r='',x=q;
+function barcode(code){const m=code.split('').map(c=>CB[c]).join('0').split('').reverse().join(''),q=20;let r='',x=q;
 for(let i=0;i<m.length;){let j=i;while(m[j]===m[i])j++;const w=m[i]==='1'?((j-i)>1?5:2):((j-i)>1?6:3);if(m[i]==='1')r+=`<rect x="${x}" y="0" width="${w}" height="100"/>`;x+=w;i=j}const W=x+q;
 $('bc').setAttribute('viewBox',`0 0 ${W} 100`);$('bc').innerHTML=`<g fill="#000">${r}</g>`;fitBc=()=>{const avail=Math.min(($('bcBox').clientWidth||330)-24,420),dpr=window.devicePixelRatio||1,k=Math.max(1,Math.floor(avail/W*dpr))/dpr;$('bc').style.width=W*k+'px';$('bcNum').style.width=(W-2*q)*k+'px'};fitBc()}
 let fitBc=()=>{};addEventListener('resize',()=>fitBc());
